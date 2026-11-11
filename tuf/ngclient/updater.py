@@ -58,6 +58,7 @@ import contextlib
 import logging
 import os
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
@@ -138,7 +139,7 @@ class Updater:
 
         if bootstrap is None:
             # if no root was provided, use the cached non-versioned root.json
-            bootstrap = self._load_local_metadata(Root.type)
+            bootstrap = self._load_cached_root()
 
         # Load the initial root, make sure it's cached
         self._trusted_set = TrustedMetadataSet(
@@ -322,6 +323,35 @@ class Updater:
         with open(os.path.join(self._dir, f"{encoded_name}.json"), "rb") as f:
             return f.read()
 
+    def _load_cached_root(self) -> bytes:
+        """Return the cached root used as a bootstrap when none is provided.
+
+        ``root.json`` is normally an atomic pointer to the current trusted
+        root in ``root_history/``. If the pointer is missing (for example
+        because a crash happened before it was first published), recover the
+        lowest version available in ``root_history``: ``_load_root()`` will
+        then verify and adopt the contiguous chain from there.
+        """
+        try:
+            return self._load_local_metadata(Root.type)
+        except FileNotFoundError:
+            rootdir = Path(self._dir, "root_history")
+            versions = []
+            with os.scandir(rootdir) as entries:
+                for entry in entries:
+                    if not entry.name.endswith(".root.json"):
+                        continue
+                    version_str = entry.name[: -len(".root.json")]
+                    if version_str.isdigit():
+                        versions.append(int(version_str))
+
+            if not versions:
+                raise
+
+            anchor = min(versions)
+            with open(rootdir / f"{anchor}.root.json", "rb") as f:
+                return f.read()
+
     def _persist_metadata(self, rolename: str, data: bytes) -> None:
         """Write metadata to disk atomically to avoid data loss.
 
@@ -340,20 +370,41 @@ class Updater:
         "root_history/1.root.json").
         """
         rootdir = Path(self._dir, "root_history")
-        rootdir.mkdir(exist_ok=True, parents=True)
+        if not rootdir.exists():
+            rootdir.mkdir(exist_ok=True, parents=True)
+            # Make the new directory entry itself durable before relying on
+            # files inside it for recovery.
+            self._sync_directory(self._dir)
         self._persist_file(str(rootdir / f"{version}.root.json"), data)
 
     def _persist_file(self, filename: str, data: bytes) -> None:
-        """Write a file to disk atomically to avoid data loss."""
+        """Publish ``data`` to ``filename`` as a recoverable atomic step.
+
+        The pipeline is: write a temporary file next to the destination,
+        flush and fsync the data, atomically replace the destination, then
+        fsync the directory so the rename itself is durable.
+
+        The commit point is the completed ``os.replace()`` plus directory
+        sync. If any step fails the exception is propagated. A failed temp
+        write or replace leaves the previous file untouched; a failed
+        directory sync may leave the new (fully verified and fully written)
+        file in place, which a new process may adopt. No partially written
+        file is ever exposed under the destination name.
+        """
+        directory = os.path.dirname(filename) or "."
         temp_file_name = None
 
         try:
-            with tempfile.NamedTemporaryFile(
-                dir=self._dir, delete=False
-            ) as temp_file:
-                temp_file_name = temp_file.name
+            fd, temp_file_name = tempfile.mkstemp(dir=directory, prefix="tmp")
+            with os.fdopen(fd, "wb") as temp_file:
                 temp_file.write(data)
-            os.replace(temp_file.name, filename)
+                temp_file.flush()
+                os.fsync(temp_file.fileno())
+            os.replace(temp_file_name, filename)
+            # The temporary name has been consumed by the replace: make sure
+            # the error path below does not try to remove the destination.
+            temp_file_name = None
+            self._sync_directory(directory)
         except OSError as e:
             # remove tempfile if we managed to create one,
             # then let the exception happen
@@ -362,21 +413,61 @@ class Updater:
                     os.remove(temp_file_name)
             raise e
 
+    def _sync_directory(self, directory: str) -> None:
+        """Sync a directory entry (rename/replace) to stable storage.
+
+        This is a no-op on Windows where there is no portable way to fsync a
+        directory. The step is kept as a separate method so that callers and
+        tests can observe or inject failures at this exact commit boundary.
+        """
+        if os.name == "nt":
+            return
+
+        flags = os.O_RDONLY
+        if hasattr(os, "O_DIRECTORY"):
+            flags |= os.O_DIRECTORY
+        fd = os.open(directory, flags)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
     def _update_root_symlink(self) -> None:
-        """Symlink root.json to current trusted root version in root_history/"""
+        """Atomically point root.json at current trusted root version.
+
+        The link is created under a temporary name and renamed over
+        ``root.json`` so that readers never observe a missing pointer. If the
+        rename or directory sync fails, the previous pointer remains valid and
+        the exception is propagated. ``root_history/`` is authoritative: a
+        later process can always recover the committed chain from it.
+        """
         linkname = os.path.join(self._dir, "root.json")
         version = self._trusted_set.root.version
         current = os.path.join("root_history", f"{version}.root.json")
-        with contextlib.suppress(FileNotFoundError):
-            os.remove(linkname)
+        absolute_current = os.path.join(self._dir, current)
+        temp_name = None
+
         try:
-            os.symlink(current, linkname)
-        except OSError as e:
-            if getattr(e, "winerror", None) == 1314:
-                # Fallback for NTFS "required privilege is not held by client"
-                os.link(os.path.join(self._dir, current), linkname)
-            else:
-                raise
+            fd, temp_name = tempfile.mkstemp(dir=self._dir, prefix="tmp")
+            os.close(fd)
+            os.unlink(temp_name)
+            try:
+                os.symlink(current, temp_name)
+            except OSError as e:
+                if getattr(e, "winerror", None) == 1314:
+                    # Fallback for NTFS "required privilege is not held by
+                    # client"
+                    os.link(absolute_current, temp_name)
+                else:
+                    raise
+            os.replace(temp_name, linkname)
+            temp_name = None
+            self._sync_directory(self._dir)
+        except OSError:
+            if temp_name is not None:
+                with contextlib.suppress(FileNotFoundError):
+                    os.remove(temp_name)
+            raise
 
     def _load_root(self) -> None:
         """Load root metadata.
@@ -384,9 +475,22 @@ class Updater:
         Sequentially load newer root metadata versions. First try to load from
         local cache and if that does not work, from the remote repository.
 
-        If metadata is loaded from remote repository, store it in local cache.
-        """
+        Every root is fully verified (version continuity, signature by the
+        currently trusted root, and self-signature by the new root) before it
+        is published. A downloaded root is written with :meth:`_persist_root`
+        and only added to the trusted set after the durable write succeeds,
+        so a failed download or verification can never make a root trusted.
 
+        A restart applies the same rule: it starts from the cached/bootstrap
+        root and adopts the highest contiguous version in ``root_history/``
+        that passes the normal verification. Therefore an interruption during
+        download, verification, temporary write or replacement leaves the
+        previous root in effect, while a root whose fully verified file
+        reached its final name through the atomic replace is adopted even if
+        the following directory sync or ``root.json`` pointer update failed.
+        The pointer is repaired on the next start and is never trusted over
+        ``root_history/``.
+        """
         # Update the root role
         lower_bound = self._trusted_set.root.version + 1
         upper_bound = lower_bound + self.config.max_root_rotations
@@ -399,11 +503,22 @@ class Updater:
                         self._dir, "root_history", f"{next_version}.root.json"
                     )
                     with open(root_path, "rb") as f:
-                        self._trusted_set.update_root(f.read())
-                    continue
-                except (OSError, exceptions.RepositoryError) as e:
-                    # this root did not exist locally or is invalid
+                        data = f.read()
+                except OSError as e:
+                    # this root did not exist locally
                     logger.debug("Local root is not valid: %s", e)
+                else:
+                    try:
+                        new_root = self._trusted_set.verify_root(data)
+                    except exceptions.RepositoryError as e:
+                        # this root existed locally but is invalid: it was
+                        # never published through a verified commit, so fall
+                        # back to the repository for this version.
+                        logger.debug("Local root is not valid: %s", e)
+                    else:
+                        # Already durable on disk: only now make it trusted.
+                        self._trusted_set.commit_root(new_root)
+                        continue
 
                 # next_version was not found locally, try remote
                 try:
@@ -412,17 +527,34 @@ class Updater:
                         self.config.root_max_length,
                         next_version,
                     )
-                    self._trusted_set.update_root(data)
-                    self._persist_root(next_version, data)
-
                 except exceptions.DownloadHTTPError as exception:
                     if exception.status_code not in {403, 404}:
                         raise
                     # 404/403 means current root is newest available
                     break
+
+                # Verify completely before publishing anything. Verification
+                # failures propagate: the rejected data is neither written nor
+                # added to the trusted set.
+                new_root = self._trusted_set.verify_root(data)
+                self._persist_root(next_version, data)
+                # Only a durably published root becomes trusted.
+                self._trusted_set.commit_root(new_root)
         finally:
-            # Make sure the non-versioned root.json links to current version
-            self._update_root_symlink()
+            # Make sure the non-versioned root.json links to current version.
+            # root_history is authoritative, so even if this repair fails the
+            # committed chain is recoverable on the next start.
+            active_error = sys.exc_info()[1]
+            try:
+                self._update_root_symlink()
+            except OSError as e:
+                if active_error is None:
+                    raise
+                # Do not mask the original failure, but make it visible that
+                # the pointer repair also failed.
+                active_error.add_note(
+                    f"root.json pointer repair also failed: {e!r}"
+                )
 
     def _load_timestamp(self) -> None:
         """Load local and remote timestamp metadata."""

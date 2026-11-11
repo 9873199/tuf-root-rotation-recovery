@@ -175,8 +175,18 @@ class TrustedMetadataSet(abc.Mapping):
         return cast("Targets", self._trusted_set[Targets.type])
 
     # Methods for updating metadata
-    def update_root(self, data: bytes) -> Root:
-        """Verify and load ``data`` as new root metadata.
+    def verify_root(self, data: bytes) -> Root:
+        """Verify ``data`` as the next root without adding it to the set.
+
+        This performs all checks required before root metadata may be
+        published: the data must be version ``current root version + 1``,
+        signed by the current root role (the old root), and signed by its own
+        root role (the new root).
+
+        The caller is responsible for publishing the metadata (for example
+        writing it durably to disk) and then calling :meth:`commit_root`. This
+        split exists so that ``Updater`` never exposes a root that it could
+        not publish, and never publishes a root that failed verification.
 
         Note that an expired intermediate root is considered valid: expiry is
         only checked for the final root in ``update_timestamp()``.
@@ -194,7 +204,6 @@ class TrustedMetadataSet(abc.Mapping):
         """
         if Timestamp.type in self._trusted_set:
             raise RuntimeError("Cannot update root after timestamp")
-        logger.debug("Updating root")
 
         new_root, new_root_bytes, new_root_signatures = self._load_data(
             Root, data, self.root
@@ -208,9 +217,54 @@ class TrustedMetadataSet(abc.Mapping):
         # Verify that new root is signed by itself
         new_root.verify_delegate(Root.type, new_root_bytes, new_root_signatures)
 
-        self._add(Root.type, new_root, Root.type)
-        logger.debug("Updated root v%d", new_root.version)
+        return new_root
 
+    def commit_root(self, root: Root) -> None:
+        """Add a previously verified root to the trusted set.
+
+        Only call this after :meth:`verify_root` has verified the data and the
+        caller has durably published it. The trusted set is deliberately not
+        modified by :meth:`verify_root`, so a publication failure cannot leave
+        an uncommitted root in memory.
+
+        Raises:
+            RuntimeError: This function is called after updating timestamp.
+            RepositoryError: ``root`` is not the next root version.
+        """
+        if Timestamp.type in self._trusted_set:
+            raise RuntimeError("Cannot update root after timestamp")
+        if root.version != self.root.version + 1:
+            raise exceptions.BadVersionNumberError(
+                f"Expected root version {self.root.version + 1}"
+                f" instead got version {root.version}"
+            )
+
+        self._add(Root.type, root, Root.type)
+        logger.debug("Updated root v%d", root.version)
+
+    def update_root(self, data: bytes) -> Root:
+        """Verify and load ``data`` as new root metadata.
+
+        Note that an expired intermediate root is considered valid: expiry is
+        only checked for the final root in ``update_timestamp()``.
+
+        This is equivalent to calling :meth:`verify_root` followed by
+        :meth:`commit_root`.
+
+        Args:
+            data: Unverified new root metadata as bytes
+
+        Raises:
+            RuntimeError: This function is called after updating timestamp.
+            RepositoryError: Metadata failed to load or verify. The actual
+                error type and content will contain more details.
+
+        Returns:
+            Deserialized and verified ``Root`` object
+        """
+        logger.debug("Updating root")
+        new_root = self.verify_root(data)
+        self.commit_root(new_root)
         return new_root
 
     def update_timestamp(self, data: bytes) -> Timestamp:
