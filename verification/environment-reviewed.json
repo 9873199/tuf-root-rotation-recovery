@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-12T02:44:53+08:00",
+  "container_used": false,
+  "python": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+  "dependencies": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "module_paths": {
+      "tuf": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tuf\\__init__.py",
+      "tuf.ngclient.updater": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tuf\\ngclient\\updater.py",
+      "tuf.ngclient._internal.trusted_metadata_set": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tuf\\ngclient\\_internal\\trusted_metadata_set.py"
+    },
+    "packages": {
+      "tuf": "7.0.1",
+      "securesystemslib": "1.6.0",
+      "cryptography": "50.0.2",
+      "pytest": "9.2.0",
+      "freezegun": "1.5.5",
+      "python-dateutil": "4.0.0"
+    }
+  },
+  "external_dependencies": [
+    "Native Windows Python; pure-Python product replay, no container",
+    "Cryptographic dependency wheels and real freezegun1.5.5/python-dateutil4.0.0/tzdata2026.6 in a copied isolated venv; replay/r1 logs record exact installs and import locations",
+    "All repository metadata and signing keys generated offline in cache; no external TUF server",
+    "Subprocess tests simulate abrupt process termination, not physical power removal; no power-cut fixture used"
+  ],
+  "module_import_verified": true
+}

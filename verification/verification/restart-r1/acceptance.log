@@ -1,0 +1,6 @@
+{"new_process_restart": {"disk_root_version": 3, "error": null, "pid": 33192, "root_after_refresh": 3, "root_before_refresh": 3, "timestamp_version": 1}}
+.{"new_process_restart": {"disk_root_version": 2, "error": {"class": "UnsignedMetadataError", "message": "root was signed by 0/1 keys"}, "pid": 33168, "root_after_refresh": 2, "root_before_refresh": 2, "timestamp_version": null}}
+.{"new_process_restart": {"disk_root_version": 2, "error": {"class": "UnsignedMetadataError", "message": "root was signed by 0/1 keys"}, "pid": 18108, "root_after_refresh": 2, "root_before_refresh": 2, "timestamp_version": null}}
+..{"new_process_restart": {"disk_root_version": 2, "error": null, "pid": 19324, "root_after_refresh": 2, "root_before_refresh": 2, "timestamp_version": 1}}
+.
+5 passed in 11.73s

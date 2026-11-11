@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pip",
+    "install",
+    "--no-deps",
+    "freezegun==1.5.5",
+    "python-dateutil==4.0.0",
+    "tzdata==2026.6"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source",
+  "exit_code": 0
+}

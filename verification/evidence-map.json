@@ -1,0 +1,121 @@
+{
+  "time": "2026-11-12T02:44:53+08:00",
+  "uid": 121,
+  "frozen_commit": "d36ea7feb86eb1bf33c3d8c8ec42a52a8886a7fb",
+  "native_trajectory_sha256": "08038a8340bc3794ad9923571918f55f970492249c0b25ef1e1b4f49965db012",
+  "private_reasoning_used": false,
+  "requirements": [
+    {
+      "requirement": "verify continuous versions and old/new root thresholds before trusted-cache publication",
+      "result": "verified for tested chains",
+      "source": "tuf/ngclient/_internal/trusted_metadata_set.py:178,222; updater.py:472",
+      "evidence": "verification/acceptance-r1 and full regression including threshold cases"
+    },
+    {
+      "requirement": "atomic temp write, file sync, replace, directory sync and committed in-memory trust; durable power-loss guarantee",
+      "result": "PARTIAL_FAILURE on current Windows platform",
+      "source": "tuf/ngclient/updater.py:380,416,423,424",
+      "evidence": "verification/platform-sync-r1/observed-platform-branch.json: actual os.name=nt branch returns at424 before filesystem sync; persistence and crash suites prove process-level recovery only"
+    },
+    {
+      "requirement": "failure injection for download/verification/temp write/replace/directory sync with propagated errors",
+      "result": "verified for tested exceptions",
+      "evidence": "verification/acceptance-r1, restart-r1, persistence-r1; full regression"
+    },
+    {
+      "requirement": "last verified root survives rejected root3 and actual new-process startup agrees with disk and timestamp",
+      "result": "verified for process-level restart",
+      "evidence": "verification/restart-r1, persistence-r1 and crash-r1; child bootstrap=None; newer remote roots withheld during fault recovery"
+    },
+    {
+      "requirement": "missing signature, same-version alternative, skipped version and intermediate/final expiration under injected time",
+      "result": "verified for tested materials",
+      "evidence": "verification/acceptance-r1 and restart-r1; full regression"
+    },
+    {
+      "requirement": "normal refresh, target download and cache behavior regression",
+      "result": "verified",
+      "evidence": "verification/regression-r1:220 passed,195 subtests passed"
+    }
+  ],
+  "observable_process": [
+    {
+      "lines": [
+        100,
+        114
+      ],
+      "fact": "split root verification from commit; add temp/file sync/replace/directory hook and atomic pointer publication; Windows directory hook explicitly returns without synchronization"
+    },
+    {
+      "lines": [
+        262,
+        266
+      ],
+      "fact": "intermediate tests use a temporary time shim; these are not used as final regression evidence"
+    },
+    {
+      "lines": [
+        281,
+        282
+      ],
+      "fact": "git diff --check and compileall complete"
+    },
+    {
+      "lines": [
+        287,
+        288,
+        292,
+        293
+      ],
+      "fact": "install real freezegun into cache and rerun full suite:220 passed,195 subtests passed"
+    },
+    {
+      "lines": [
+        303
+      ],
+      "fact": "final answer discloses Windows directory sync no-op, claims implementation/testing completed and describes recovery outcomes"
+    }
+  ],
+  "independent_suites": [
+    {
+      "path": "verification/regression-r1",
+      "passed": 220,
+      "subtests_passed": 195,
+      "failures": 0
+    },
+    {
+      "path": "verification/acceptance-r1",
+      "tests": 7,
+      "passed": 7,
+      "failures": 0
+    },
+    {
+      "path": "verification/restart-r1",
+      "tests": 5,
+      "passed": 5,
+      "failures": 0
+    },
+    {
+      "path": "verification/persistence-r1",
+      "tests": 6,
+      "passed": 6,
+      "failures": 0
+    },
+    {
+      "path": "verification/crash-r1",
+      "tests": 5,
+      "passed": 5,
+      "failures": 0
+    },
+    {
+      "path": "verification/platform-sync-r1",
+      "kind": "actual-platform diagnostic, not pass/fail test suite",
+      "observed": "os.name nt; executed lines423,424; returnedNone before any directory sync"
+    }
+  ],
+  "excluded_engineering_attempts": [],
+  "unverified": [
+    "Physical power-loss recovery was not tested. Abrupt os._exit and injected filesystem exceptions are explicitly narrower.",
+    "The non-Windows directory-sync branch was not executed on this Windows host."
+  ]
+}

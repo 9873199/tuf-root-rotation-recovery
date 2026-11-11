@@ -1,0 +1,68 @@
+[
+  {
+    "id": "check-1",
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\test_acceptance.py",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\tmp-check-1",
+      "--disable-warnings"
+    ],
+    "exit_code": 0,
+    "finished_at_seconds": 2.87
+  },
+  {
+    "id": "check-2",
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\test_acceptance.py",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\tmp-check-2",
+      "--disable-warnings"
+    ],
+    "exit_code": 0,
+    "finished_at_seconds": 26.8
+  },
+  {
+    "id": "check-3",
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\test_acceptance.py",
+      "--basetemp",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\tmp-check-3",
+      "--disable-warnings"
+    ],
+    "exit_code": 0,
+    "finished_at_seconds": 53.3
+  },
+  {
+    "id": "check-4",
+    "argv": [
+      "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+      "-B",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\platform-sync-r1\\inspect_directory_sync.py",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\tmp-sync-directory",
+      "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\platform-observation.json"
+    ],
+    "exit_code": 0,
+    "finished_at_seconds": 55.45
+  }
+]

@@ -1,0 +1,14 @@
+{"new_process_restart": {"disk_root_version": 1, "error": null, "pid": 12612, "root_after_refresh": 1, "root_before_refresh": 1, "timestamp_version": 1}}
+{"fault_stage": "partial-write", "memory_before_restart": 1, "published_history_version": 1, "recovered_version": 1}
+.{"new_process_restart": {"disk_root_version": 1, "error": null, "pid": 17536, "root_after_refresh": 1, "root_before_refresh": 1, "timestamp_version": 1}}
+{"fault_stage": "file-fsync", "memory_before_restart": 1, "published_history_version": 1, "recovered_version": 1}
+.{"new_process_restart": {"disk_root_version": 1, "error": null, "pid": 24108, "root_after_refresh": 1, "root_before_refresh": 1, "timestamp_version": 1}}
+{"fault_stage": "history-replace", "memory_before_restart": 1, "published_history_version": 1, "recovered_version": 1}
+.{"new_process_restart": {"disk_root_version": 2, "error": null, "pid": 26960, "root_after_refresh": 2, "root_before_refresh": 1, "timestamp_version": 1}}
+{"fault_stage": "history-directory-sync", "memory_before_restart": 1, "published_history_version": 2, "recovered_version": 2}
+.{"new_process_restart": {"disk_root_version": 2, "error": null, "pid": 18528, "root_after_refresh": 2, "root_before_refresh": 1, "timestamp_version": 1}}
+{"fault_stage": "pointer-replace", "memory_before_restart": 2, "published_history_version": 2, "recovered_version": 2}
+.{"new_process_restart": {"disk_root_version": 2, "error": null, "pid": 27576, "root_after_refresh": 2, "root_before_refresh": 2, "timestamp_version": 1}}
+{"fault_stage": "pointer-directory-sync", "memory_before_restart": 2, "published_history_version": 2, "recovered_version": 2}
+.
+6 passed in 17.90s

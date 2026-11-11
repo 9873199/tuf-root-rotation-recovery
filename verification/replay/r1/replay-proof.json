@@ -1,0 +1,20 @@
+{
+  "uid": 121,
+  "run_id": "uf-20261111-sec-07-tuf-trust-commit",
+  "original_artifact": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\frozen-artifact",
+  "replay_artifact": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source",
+  "python": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+  "frozen_sources_match": true,
+  "module_import_verified": true,
+  "pure_python_replay": true,
+  "created": "2026-11-12T02:37:54+08:00",
+  "dependency_facts": {
+    "tuf": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tuf\\__init__.py",
+    "freezegun": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Lib\\site-packages\\freezegun\\__init__.py",
+    "versions": {
+      "freezegun": "1.5.5",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

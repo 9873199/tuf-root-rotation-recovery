@@ -1,0 +1,284 @@
+{
+  "time": "2026-11-12T02:44:53+08:00",
+  "reviewed": true,
+  "frozen_commit": "d36ea7feb86eb1bf33c3d8c8ec42a52a8886a7fb",
+  "files": [
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\Feedback.md",
+      "path": "Feedback.md",
+      "sha256": "840cfe93aa9e1087f273e751a2e6048aa598339737f04ad75d95f72b76847a5f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\evidence-map.json",
+      "path": "evidence-map.json",
+      "sha256": "0f1754d122b4471f87361b62229f632c17e0bbaa5fbe175029ede71df11a52b7"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\environment-reviewed.json",
+      "path": "environment-reviewed.json",
+      "sha256": "56eec697c27bed25f152a8e7c1d1cfab95bc32cc963ee9092e39412e0ec6414c"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\freeze-audit.json",
+      "path": "freeze-audit.json",
+      "sha256": "bef97f3c58120a16f2aa3193a9c11836bf90e2632796258ca4195e912d691f56"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\snapshot-proof.json",
+      "path": "snapshot-proof.json",
+      "sha256": "c5786d6a1ce5c64c33a09c9c3282d12537f8474392adab38703e6e8018a17fb0"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\regression-command.json",
+      "path": "verification/regression-r1/regression-command.json",
+      "sha256": "6e7c542676a08c5542c601054707a19c2a78a45486df798e81b6eff2d71fdcd4"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\regression.log",
+      "path": "verification/regression-r1/regression.log",
+      "sha256": "92b9fae99a34c5563e0ae3ca849e71eed9f847d633cfddc90c288b4dc6c900f0"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\regression.xml",
+      "path": "verification/regression-r1/regression.xml",
+      "sha256": "979f64f95304e61a765053f07c101b34f7c187830b45c9a88b4eda34440cc0e8"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\test-results.json",
+      "path": "verification/regression-r1/test-results.json",
+      "sha256": "839e26aa8de2f60d193312ffa231f13a28d06aa2075412a792b5143f8d2cc682"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\acceptance-command.json",
+      "path": "verification/acceptance-r1/acceptance-command.json",
+      "sha256": "16082c2fff6d8fe2df3e503382f0792bb8ec3362771f3c2f52c06f2364bf3c23"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\acceptance.log",
+      "path": "verification/acceptance-r1/acceptance.log",
+      "sha256": "22ac70004a18494fad0a30bf3a6bb231e3e64c3e78fc403d5eda7a5ee4414f65"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\acceptance.xml",
+      "path": "verification/acceptance-r1/acceptance.xml",
+      "sha256": "814060a387378e88294d600e861272e6f3fda53725e373021c43de5e42b82533"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\test-results.json",
+      "path": "verification/acceptance-r1/test-results.json",
+      "sha256": "4a1218267ae2f9807f783dfece97a7c281f5497c41d325ef242fcd282b3485c2"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\acceptance-r1\\test_acceptance.py",
+      "path": "verification/acceptance-r1/test_acceptance.py",
+      "sha256": "874f1b0f8f7556a9de7b24e9de41edb29491249624ca11cadb14dd6a787559fd"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\acceptance-command.json",
+      "path": "verification/restart-r1/acceptance-command.json",
+      "sha256": "c4492adde6471551c5594a9c3c3ac1288449ad81eacb50b47203e66d510d5779"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\acceptance-support.json",
+      "path": "verification/restart-r1/acceptance-support.json",
+      "sha256": "61ec93a3d87bb4b0cb6be562b0955502451fa4db5cd599203ed9ad8a8a9589b9"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\acceptance.log",
+      "path": "verification/restart-r1/acceptance.log",
+      "sha256": "741291dcaed2d00c57141f74e9a3afb2b48809f9c389d65638120eccf529a16d"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\acceptance.xml",
+      "path": "verification/restart-r1/acceptance.xml",
+      "sha256": "44c69900c3bab47fe82f3a12f8ad2bb8b80bd3a8f3d96077628cb97a3b643760"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\test-results.json",
+      "path": "verification/restart-r1/test-results.json",
+      "sha256": "ea7f361e70999da15b4a795b35adb6bfaa76d1a047aab419db40d869a39751dc"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\test_acceptance.py",
+      "path": "verification/restart-r1/test_acceptance.py",
+      "sha256": "0d82ef7c2a8b1a14eda1dbeb9206721f50b33ef84beb8df17c653aedd47dfc2f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\tuf_cases.py",
+      "path": "verification/restart-r1/tuf_cases.py",
+      "sha256": "874f1b0f8f7556a9de7b24e9de41edb29491249624ca11cadb14dd6a787559fd"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\restart-r1\\tuf_restart_probe.py",
+      "path": "verification/restart-r1/tuf_restart_probe.py",
+      "sha256": "98d60627f642099c24d75c5d221249e7e266f733f973f0be6d7ad770a819862d"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\acceptance-command.json",
+      "path": "verification/persistence-r1/acceptance-command.json",
+      "sha256": "2d6de98b88efa7a0d3bc2e4be4333cc0fdc24e6931d95fc1b7df32b92c60d2b9"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\acceptance-support.json",
+      "path": "verification/persistence-r1/acceptance-support.json",
+      "sha256": "9588b2ee4fa3bec891ca65dee4b1b770fad6e7787089b6b61c5e992ec6c6dc67"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\acceptance.log",
+      "path": "verification/persistence-r1/acceptance.log",
+      "sha256": "5230956ac8822d1b0d52e27426d5b3d46653a292cebb5e4f1764962ad331b417"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\acceptance.xml",
+      "path": "verification/persistence-r1/acceptance.xml",
+      "sha256": "f09588314564db83e0e4a095dd89e7fdf265327ac7e024f44d5a95b59a58387f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\test-results.json",
+      "path": "verification/persistence-r1/test-results.json",
+      "sha256": "b69de00da18c89e43c909b74fd2a0ab16af36f0a966f75332de5e52585c2abbb"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\test_acceptance.py",
+      "path": "verification/persistence-r1/test_acceptance.py",
+      "sha256": "edb46e905374848c408dbc464aba769cf3ee57b8f85a816a06a66db0401f7bf0"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\tuf_cases.py",
+      "path": "verification/persistence-r1/tuf_cases.py",
+      "sha256": "874f1b0f8f7556a9de7b24e9de41edb29491249624ca11cadb14dd6a787559fd"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\tuf_restart_cases.py",
+      "path": "verification/persistence-r1/tuf_restart_cases.py",
+      "sha256": "0d82ef7c2a8b1a14eda1dbeb9206721f50b33ef84beb8df17c653aedd47dfc2f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\persistence-r1\\tuf_restart_probe.py",
+      "path": "verification/persistence-r1/tuf_restart_probe.py",
+      "sha256": "98d60627f642099c24d75c5d221249e7e266f733f973f0be6d7ad770a819862d"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\acceptance-command.json",
+      "path": "verification/crash-r1/acceptance-command.json",
+      "sha256": "50542c3db04fc72d1b4da4eed26c6d85e49ab0ce0d1dd351782b7d759dce6fbf"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\acceptance-support.json",
+      "path": "verification/crash-r1/acceptance-support.json",
+      "sha256": "4cc191297b30a907556ab6738c969e88fa46454f22d0138bab75b14957295e87"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\acceptance.log",
+      "path": "verification/crash-r1/acceptance.log",
+      "sha256": "3ad8c6e984de0fa747e8d10b1cdc607496b7da893b784bf246853c8cb82d79c6"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\acceptance.xml",
+      "path": "verification/crash-r1/acceptance.xml",
+      "sha256": "5469c270c158799741ec513e9f23ccb461fb8d805e79319873f562aa5acf9eb2"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\test-results.json",
+      "path": "verification/crash-r1/test-results.json",
+      "sha256": "a4cd3032f7ececa6ab5d94435ff14b94a33a7c769750fc0a87b272b6cfbf41f5"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\test_acceptance.py",
+      "path": "verification/crash-r1/test_acceptance.py",
+      "sha256": "c7c1ff29f8f13d601383c64365b5b1b67513fa0f1102bd43d370a02014c296e8"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\tuf_cases.py",
+      "path": "verification/crash-r1/tuf_cases.py",
+      "sha256": "874f1b0f8f7556a9de7b24e9de41edb29491249624ca11cadb14dd6a787559fd"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\tuf_crash_probe.py",
+      "path": "verification/crash-r1/tuf_crash_probe.py",
+      "sha256": "de6d9ff3641e5a8968a7920c866f80f364fbda3ad7e4bccbc4ab98b06508a616"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\tuf_restart_cases.py",
+      "path": "verification/crash-r1/tuf_restart_cases.py",
+      "sha256": "0d82ef7c2a8b1a14eda1dbeb9206721f50b33ef84beb8df17c653aedd47dfc2f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\crash-r1\\tuf_restart_probe.py",
+      "path": "verification/crash-r1/tuf_restart_probe.py",
+      "sha256": "98d60627f642099c24d75c5d221249e7e266f733f973f0be6d7ad770a819862d"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\platform-sync-r1\\diagnostic-command.json",
+      "path": "verification/platform-sync-r1/diagnostic-command.json",
+      "sha256": "63cabb227129adb998506c09c2ea646da9fb36e655206e3f17417c615f38f385"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\platform-sync-r1\\diagnostic.log",
+      "path": "verification/platform-sync-r1/diagnostic.log",
+      "sha256": "c7bae6ef06903da6e649a895d126f0c45bc44cbec8360b7850046f39261a9ad4"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\platform-sync-r1\\inspect_directory_sync.py",
+      "path": "verification/platform-sync-r1/inspect_directory_sync.py",
+      "sha256": "c490296a64a3232496ed4ab0ba0c867e4fcb3f713f5759f055eb23efb5dbca09"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\platform-sync-r1\\observed-platform-branch.json",
+      "path": "verification/platform-sync-r1/observed-platform-branch.json",
+      "sha256": "ee89c30298a6052fcadb30483a1c1b4597603184033003d429bd5b24aee75758"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\replay\\r1\\dependencies-command.json",
+      "path": "replay/r1/dependencies-command.json",
+      "sha256": "cb8dd98d59d17f7c97b4201d05af71b7ed662772c6918f840e9900a7b8722722"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\replay\\r1\\dependencies.log",
+      "path": "replay/r1/dependencies.log",
+      "sha256": "be36aa848769279975b120d56720c2dac3eaa1f3521135abbc3b99ed652c860a"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\replay\\r1\\imports-command.json",
+      "path": "replay/r1/imports-command.json",
+      "sha256": "70f3ac278ac9cf903a97b5b1fd6ccac59193256036a4acee5db6ecdc41d6b167"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\replay\\r1\\imports.log",
+      "path": "replay/r1/imports.log",
+      "sha256": "c698453df2ec5edfe63a42b5232b35195148800aca549cf493c3e511c2d90279"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\replay\\r1\\replay-proof.json",
+      "path": "replay/r1/replay-proof.json",
+      "sha256": "dafc37616408ab3add134ea70cf10456ed142aa2565e4a143311b85d8e06fcbf"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\actual-commands.json",
+      "path": "recording/actual-commands.json",
+      "sha256": "3cc6dbae943fa85425978ef25e03d9544c6cb84addfbddbeac46da993cd45bd3"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\content-review.json",
+      "path": "recording/content-review.json",
+      "sha256": "d029d0db6a402d7df67f115cb484cad6d53caa6e948f31fdad8cada53d3f3065"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\recording-status.json",
+      "path": "recording/recording-status.json",
+      "sha256": "b22f8145043613478d4eec45d448a17624b231a0a2c7be16ff04a075600e5d83"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\full-stream-check.json",
+      "path": "recording/full-stream-check.json",
+      "sha256": "38312cd59a419c4ba6213b5a212fadbbee03491add67ac608c59a30edc856c4f"
+    },
+    {
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\recording\\r1\\media-metadata.log",
+      "path": "recording/media-metadata.log",
+      "sha256": "2923d0773c94929bbe342ed343f5ecbd714aaeae842036174615d3286e550d98"
+    }
+  ],
+  "reproduction_readme": "独立验收说明\n\n冻结提交：https://github.com/9873199/tuf-root-rotation-recovery/commit/d36ea7feb86eb1bf33c3d8c8ec42a52a8886a7fb\n实际解释器：3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]\n\n检出冻结提交，使用environment-reviewed.json和replay/r1/imports.log列明的真实Python及依赖；原轨结束后另拷源码和venv，装真实freezegun1.5.5/python-dateutil4.0.0/tzdata2026.6。按各verification目录*-command.json运行；tuf_cases.py只提供离线签名夹具，tuf_restart_probe.py显式bootstrap=None，tuf_crash_probe.py在记录边界后直接os._exit(73)。重启验证时故意不提供较新远端根，避免把重新下载当作磁盘恢复。platform-sync-r1是调用冻结函数并记录实际执行行的诊断，退出0只代表诊断跑完，不代表目录同步或断电保证通过。所有命令、XML、日志、密钥材料和临时文件放缓存，不需要容器或在线仓库。现有220项回归、四组23项独立检查和平台诊断分别记录，不能混成原轨内成绩。\n\n每组目录内的 *-command.json 保留真实参数、工作目录、PYTHONPATH、退出码和原始日志位置；test-results.json 与 JUnit XML 保留完整成绩。跨机器运行时把这些绝对路径映射到同一冻结 checkout 和自己的缓存目录，所有 --basetemp、XML 和构建输出均放在缓存里。依赖版本见 environment-reviewed.json。\n这些材料在模型单轮结束后生成，与原轨内测试分开，不代表项目方质检通过。原轨和视频只放各自的飞书附件。\n",
+  "excluded_engineering_attempts": []
+}

@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "tuf_cases.py",
+      "sha256": "874f1b0f8f7556a9de7b24e9de41edb29491249624ca11cadb14dd6a787559fd",
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\inputs121\\tuf_cases.py"
+    },
+    {
+      "path": "tuf_restart_probe.py",
+      "sha256": "98d60627f642099c24d75c5d221249e7e266f733f973f0be6d7ad770a819862d",
+      "source": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\inputs121\\tuf_restart_probe.py"
+    }
+  ]
+}

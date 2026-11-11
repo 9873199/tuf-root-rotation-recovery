@@ -1,0 +1,5 @@
+Platform: nt
+Directory synchronization returned: None
+Executed source lines: [423, 424]
+The implementation returns before directory synchronization on Windows.
+This diagnostic does not establish recovery after a physical power loss.

@@ -1,0 +1,15 @@
+Collecting freezegun==1.5.5
+  Using cached freezegun-1.5.5-py3-none-any.whl.metadata (13 kB)
+Collecting python-dateutil==4.0.0
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata==2026.6
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Using cached freezegun-1.5.5-py3-none-any.whl (19 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, python-dateutil, freezegun
+
+Successfully installed freezegun-1.5.5 python-dateutil-4.0.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: D:\hc\userFeedback\cache\pure-replays\uid121-r1\venv\Scripts\python.exe -m pip install --upgrade pip

@@ -1,0 +1,25 @@
+{
+  "os_name": "nt",
+  "method_file": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tuf\\ngclient\\updater.py",
+  "source": "    def _sync_directory(self, directory: str) -> None:\n        \"\"\"Sync a directory entry (rename/replace) to stable storage.\n\n        This is a no-op on Windows where there is no portable way to fsync a\n        directory. The step is kept as a separate method so that callers and\n        tests can observe or inject failures at this exact commit boundary.\n        \"\"\"\n        if os.name == \"nt\":\n            return\n\n        flags = os.O_RDONLY\n        if hasattr(os, \"O_DIRECTORY\"):\n            flags |= os.O_DIRECTORY\n        fd = os.open(directory, flags)\n        try:\n            os.fsync(fd)\n        finally:\n            os.close(fd)\n",
+  "trace_events": [
+    {
+      "event": "call",
+      "line": 416
+    },
+    {
+      "event": "line",
+      "line": 423
+    },
+    {
+      "event": "line",
+      "line": 424
+    },
+    {
+      "event": "return",
+      "line": 424
+    }
+  ],
+  "return_value": null,
+  "diagnostic_is_not_a_power_loss_test": true
+}

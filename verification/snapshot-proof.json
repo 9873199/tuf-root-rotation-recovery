@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-12T02:37:25+08:00",
+  "repository": "9873199/tuf-root-rotation-recovery",
+  "visibility": "public",
+  "public_unauthenticated_api_verified": true,
+  "initial_sha": "e897eec93e37843884d0f37e37d40aa45393e1bb",
+  "final_sha": "d36ea7feb86eb1bf33c3d8c8ec42a52a8886a7fb",
+  "initial_url": "https://github.com/9873199/tuf-root-rotation-recovery/commit/e897eec93e37843884d0f37e37d40aa45393e1bb",
+  "final_url": "https://github.com/9873199/tuf-root-rotation-recovery/commit/d36ea7feb86eb1bf33c3d8c8ec42a52a8886a7fb",
+  "all_frozen_blob_hashes_verified": true,
+  "initial_is_ancestor": true,
+  "model_commit_chain_preserved": true,
+  "frozen_files": 172,
+  "public_branch": "review-uid121-high-resume-20261111",
+  "automatic_submission": false,
+  "user_review_required": true
+}

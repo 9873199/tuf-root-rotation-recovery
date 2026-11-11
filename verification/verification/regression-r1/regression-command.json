@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\tests",
+    "--basetemp",
+    "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\tmp-regression",
+    "--junitxml",
+    "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\regression.xml",
+    "--disable-warnings"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source",
+  "PYTHONPATH": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source;D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source\\src",
+  "python": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+  "exit_code": 0,
+  "seconds": 42.55,
+  "log": "D:\\hc\\userFeedback\\cache\\execution-security-high-resume-20261111\\evaluation\\uf-20261111-sec-07-tuf-trust-commit\\verification\\regression-r1\\regression.log"
+}

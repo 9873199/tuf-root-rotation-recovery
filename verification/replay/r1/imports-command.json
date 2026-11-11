@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\venv\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "import json,importlib.metadata as m,freezegun,tuf;from pathlib import Path;print(json.dumps({'tuf':tuf.__file__,'freezegun':freezegun.__file__,'versions':{x:m.version(x) for x in ['freezegun','python-dateutil','tzdata']}}));assert Path(tuf.__file__).is_relative_to(Path('D:\\\\hc\\\\userFeedback\\\\cache\\\\pure-replays\\\\uid121-r1\\\\source'));assert Path(freezegun.__file__).is_relative_to(Path('D:\\\\hc\\\\userFeedback\\\\cache\\\\pure-replays\\\\uid121-r1\\\\venv'))"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\pure-replays\\uid121-r1\\source",
+  "exit_code": 0
+}
