@@ -38,20 +38,79 @@ downloads target files is available in `examples/client
 """
 
 import contextlib
+import copy
+import hashlib
 import logging
 import os
 import shutil
 import tempfile
-from typing import Optional, Set, cast
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Dict, Mapping, Optional, Set, Tuple, cast
 from urllib import parse
 
 from tuf.api import exceptions
-from tuf.api.metadata import Root, Snapshot, TargetFile, Targets, Timestamp
+from tuf.api.dsse import SimpleEnvelope
+from tuf.api.metadata import (
+    Metadata,
+    Root,
+    Snapshot,
+    TargetFile,
+    Targets,
+    Timestamp,
+)
 from tuf.ngclient._internal import requests_fetcher, trusted_metadata_set
 from tuf.ngclient.config import EnvelopeType, UpdaterConfig
 from tuf.ngclient.fetcher import FetcherInterface
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class RoleAttestation:
+    """Proof of authorization for a single metadata role in a delegation
+    chain.
+
+    Attributes:
+        role_name: Name of the role this attestation is for.
+        delegator_name: Name of the role that delegated to ``role_name``
+            and whose keys were used to verify it (``root`` for the root
+            role itself).
+        version: Version of the trusted metadata for ``role_name``.
+        sha256: SHA-256 hex digest of the exact original metadata bytes
+            that were verified and loaded into the trusted metadata set.
+        keyids: Keyids that produced a valid signature over the metadata,
+            satisfying the threshold defined by ``delegator_name``. The
+            keyids are the result of cryptographic verification, not just
+            the keyids claimed in the signatures.
+    """
+
+    role_name: str
+    delegator_name: str
+    version: int
+    sha256: str
+    keyids: Tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class TargetQueryProof:
+    """Immutable proof of how a target lookup was authorized.
+
+    Attributes:
+        chain: The delegation chain that authorized the target, starting
+            with the root role and ending with the role that contains the
+            target. Each entry attests the metadata version, the SHA-256
+            of the original metadata bytes and the keyids that verifiably
+            signed that metadata.
+        target_path: Target path that was queried.
+        length: Length of the target file in bytes.
+        hashes: Hashes of the target file (read-only mapping).
+    """
+
+    chain: Tuple[RoleAttestation, ...]
+    target_path: str
+    length: int
+    hashes: Mapping[str, str]
 
 
 class Updater:
@@ -115,6 +174,14 @@ class Updater:
         self._trusted_set = trusted_metadata_set.TrustedMetadataSet(
             data, self.config.envelope_type
         )
+
+        # Provenance bookkeeping for get_targetinfo_with_proof(): for every
+        # role currently in the trusted set, keep the exact metadata bytes
+        # that were verified and the delegator that authorized them. These
+        # are only set when metadata is actually loaded and verified, so a
+        # cache hit still maps to the true authorization source.
+        self._trusted_raw: Dict[str, bytes] = {Root.type: data}
+        self._trusted_delegators: Dict[str, str] = {Root.type: Root.type}
 
     def refresh(self) -> None:
         """Refresh top-level metadata.
@@ -181,7 +248,125 @@ class Updater:
 
         if Targets.type not in self._trusted_set:
             self.refresh()
-        return self._preorder_depth_first_walk(target_path)
+        result = self._preorder_depth_first_walk(target_path)
+        if result is None:
+            return None
+        return result[1]
+
+    def get_targetinfo_with_proof(
+        self, target_path: str
+    ) -> Optional[Tuple[TargetFile, TargetQueryProof]]:
+        """Return ``TargetFile`` and an immutable authorization proof.
+
+        Like ``get_targetinfo()``, but also returns a ``TargetQueryProof``
+        describing the exact delegation chain that authorized the target:
+        for every role in the chain the proof contains the metadata
+        version, the SHA-256 of the original metadata bytes and the keyids
+        that verifiably signed that metadata.
+
+        The returned ``TargetFile`` is a detached copy and the proof is
+        immutable: modifying them does not affect subsequent queries.
+
+        Unlike ``get_targetinfo()``, an incomplete search (the delegation
+        budget ``config.max_delegations`` was exhausted before all
+        candidate roles were visited) does not return ``None``: the target
+        cannot be reported as definitively absent in that case.
+
+        Args:
+            target_path: `path-relative-URL string
+                <https://url.spec.whatwg.org/#path-relative-url-string>`_
+                that uniquely identifies the target within the repository.
+
+        Raises:
+            OSError: New metadata could not be written to disk
+            RepositoryError: Metadata failed to verify in some way
+            DownloadError: Download of a metadata file failed in some way
+            MaxDelegationsExceededError: The delegation search budget was
+                exhausted before the search completed
+
+        Returns:
+            Tuple of (``TargetFile`` copy, ``TargetQueryProof``), or
+            ``None`` if the complete search did not find the target.
+        """
+
+        if Targets.type not in self._trusted_set:
+            self.refresh()
+        result = self._preorder_depth_first_walk(
+            target_path, raise_on_incomplete=True
+        )
+        if result is None:
+            return None
+
+        role_name, targetinfo = result
+        proof = self._build_query_proof(role_name, target_path, targetinfo)
+        return copy.deepcopy(targetinfo), proof
+
+    def _verified_keyids(
+        self, role: str, delegator_name: str
+    ) -> Tuple[str, ...]:
+        """Return keyids that verifiably signed the trusted metadata of
+        ``role``, as authorized by ``delegator_name``.
+
+        The raw metadata bytes kept from the original load are
+        deserialized again and every signature is cryptographically
+        verified: keyids are never copied from unverified signature
+        claims.
+        """
+        data = self._trusted_raw[role]
+        delegator = self._trusted_set[delegator_name]
+
+        if self.config.envelope_type is EnvelopeType.SIMPLE:
+            envelope = SimpleEnvelope.from_bytes(data)
+            payload, signatures = envelope.pae(), envelope.signatures
+        else:
+            md = Metadata.from_bytes(data)
+            payload, signatures = md.signed_bytes, md.signatures
+
+        result = delegator.get_verification_result(role, payload, signatures)
+        if not result.verified:
+            # Trusted metadata must verify: a failure here means the
+            # trusted set and the recorded raw bytes disagree.
+            raise exceptions.UnsignedMetadataError(
+                f"{role} was signed by {len(result.signed)}/"
+                f"{result.threshold} keys"
+            )
+        return tuple(sorted(result.signed))
+
+    def _build_query_proof(
+        self, role_name: str, target_path: str, targetinfo: TargetFile
+    ) -> TargetQueryProof:
+        """Build an immutable proof for a target found in ``role_name``.
+
+        The chain is reconstructed by following the delegators recorded
+        when each role's metadata was actually verified and loaded: this
+        guarantees the proof reflects the real authorization source even
+        on cache hits or when a role name is reachable through multiple
+        delegation paths.
+        """
+        chain = []
+        role = role_name
+        while True:
+            delegator_name = self._trusted_delegators[role]
+            chain.append(
+                RoleAttestation(
+                    role_name=role,
+                    delegator_name=delegator_name,
+                    version=self._trusted_set[role].version,
+                    sha256=hashlib.sha256(self._trusted_raw[role]).hexdigest(),
+                    keyids=self._verified_keyids(role, delegator_name),
+                )
+            )
+            if role == Root.type:
+                break
+            role = delegator_name
+
+        chain.reverse()
+        return TargetQueryProof(
+            chain=tuple(chain),
+            target_path=target_path,
+            length=targetinfo.length,
+            hashes=MappingProxyType(dict(targetinfo.hashes)),
+        )
 
     def find_cached_target(
         self,
@@ -330,6 +515,7 @@ class Updater:
                     next_version,
                 )
                 self._trusted_set.update_root(data)
+                self._trusted_raw[Root.type] = data
                 self._persist_metadata(Root.type, data)
 
             except exceptions.DownloadHTTPError as exception:
@@ -392,6 +578,8 @@ class Updater:
             delegated_targets = self._trusted_set.update_delegated_targets(
                 data, role, parent_role
             )
+            self._trusted_raw[role] = data
+            self._trusted_delegators[role] = parent_role
             logger.debug("Local %s is valid: not downloading new one", role)
             return delegated_targets
         except (OSError, exceptions.RepositoryError) as e:
@@ -414,17 +602,24 @@ class Updater:
             delegated_targets = self._trusted_set.update_delegated_targets(
                 data, role, parent_role
             )
+            self._trusted_raw[role] = data
+            self._trusted_delegators[role] = parent_role
             self._persist_metadata(role, data)
 
             return delegated_targets
 
     def _preorder_depth_first_walk(
-        self, target_filepath: str
-    ) -> Optional[TargetFile]:
+        self, target_filepath: str, raise_on_incomplete: bool = False
+    ) -> Optional[Tuple[str, TargetFile]]:
         """
         Interrogates the tree of target delegations in order of appearance
         (which implicitly order trustworthiness), and returns the matching
-        target found in the most trusted role.
+        target found in the most trusted role, along with the name of the
+        role the target was found in.
+
+        If ``raise_on_incomplete`` is True, an incomplete search (search
+        budget exhausted with roles left to visit) raises
+        ``MaxDelegationsExceededError`` instead of returning ``None``.
         """
 
         # List of delegations to be interrogated. A (role, parent role) pair
@@ -453,7 +648,7 @@ class Updater:
 
             if target is not None:
                 logger.debug("Found target in current role %s", role_name)
-                return target
+                return role_name, target
 
             # After preorder check, add current role to set of visited roles.
             visited_role_names.add(role_name)
@@ -479,6 +674,12 @@ class Updater:
                 delegations_to_visit.extend(child_roles_to_visit)
 
         if len(delegations_to_visit) > 0:
+            if raise_on_incomplete:
+                raise exceptions.MaxDelegationsExceededError(
+                    f"{len(delegations_to_visit)} roles left to visit, but "
+                    f"allowed at most {self.config.max_delegations} "
+                    "delegations: target search is incomplete"
+                )
             logger.debug(
                 "%d roles left to visit, but allowed at most %d delegations",
                 len(delegations_to_visit),

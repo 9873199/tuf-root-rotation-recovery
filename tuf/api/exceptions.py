@@ -39,6 +39,13 @@ class ExpiredMetadataError(RepositoryError):
     """Indicate that a TUF Metadata file has expired."""
 
 
+class MaxDelegationsExceededError(RepositoryError):
+    """Indicate that a target search was incomplete because the maximum
+    number of delegations was reached before all delegated roles could be
+    visited: the target cannot be reported as definitively absent.
+    """
+
+
 class LengthOrHashMismatchError(RepositoryError):
     """An error while checking the length and hash values of an object."""
 
