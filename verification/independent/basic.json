@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "name": "basic chain",
+      "actual": [
+        "root",
+        "targets",
+        "leaf"
+      ],
+      "expected": [
+        "root",
+        "targets",
+        "leaf"
+      ],
+      "passed": true
+    },
+    {
+      "name": "target digest",
+      "actual": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+      "expected": "98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac",
+      "passed": true
+    },
+    {
+      "name": "target length",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "legacy agrees",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "original metadata digests",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "verified keyids only",
+      "actual": [
+        "0afe7e5ca9019925ffd7eeeef7100734f73a3a4be4f40aad447332c3d0010de4"
+      ],
+      "expected": [
+        "0afe7e5ca9019925ffd7eeeef7100734f73a3a4be4f40aad447332c3d0010de4"
+      ],
+      "passed": true
+    },
+    {
+      "name": "returned target copy cannot pollute",
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    {
+      "name": "proof hashes immutable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "proof dataclass immutable",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "cache hit needs no fetch",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "name": "complete absent search",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "no target download",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "terminating role blocks later match",
+      "actual": null,
+      "expected": null,
+      "passed": true
+    },
+    {
+      "name": "later role not fetched",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "incomplete budget has distinct error",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "bad signature rejected distinctly",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "valid retry after failed lookup",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    }
+  ],
+  "passed": 17,
+  "failed": 0
+}

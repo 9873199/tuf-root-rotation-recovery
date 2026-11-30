@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12844\independent\tuf_contract.py", line 75, in <module>
+    (basic if a.mode=='basic' else route)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12844\independent\tuf_contract.py", line 62, in route
+    _,first=u.get_targetinfo_with_proof('foo/item')
+    ^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

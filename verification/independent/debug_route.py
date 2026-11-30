@@ -1,0 +1,10 @@
+import tuf_contract as c
+s=c.RepositorySimulator()
+c.add(s,'targets','X',['foo/*']);c.add(s,'targets','Y',['bar/*'])
+c.add(s,'X','shared');c.add(s,'Y','shared')
+s.add_target('shared',b'alpha','foo/item');s.add_target('shared',b'bravo','bar/item');s.update_snapshot()
+u,_=c.updater(s)
+print('MATCHES',list(s.targets.delegations.get_roles_for_target('foo/item')))
+print('ROLES',[(k,list(v.signed.targets),list(v.signed.delegations.roles) if v.signed.delegations else []) for k,v in s.md_delegates.items()])
+print('LEGACY',u.get_targetinfo('foo/item'))
+print('FETCHES',s.fetch_tracker)

@@ -1,0 +1,18 @@
+PASS basic chain: ['root', 'targets', 'leaf']
+PASS target digest: 98fc5211ecf54bc9bd57f0045e0d0ee488c5472c94ee22cc1580b081d04cc4ac
+PASS target length: 8
+PASS legacy agrees: True
+PASS original metadata digests: True
+PASS verified keyids only: {'0afe7e5ca9019925ffd7eeeef7100734f73a3a4be4f40aad447332c3d0010de4'}
+PASS returned target copy cannot pollute: 8
+PASS proof hashes immutable: True
+PASS proof dataclass immutable: True
+PASS cache hit needs no fetch: 5
+PASS complete absent search: None
+PASS no target download: 0
+PASS terminating role blocks later match: None
+PASS later role not fetched: True
+PASS incomplete budget has distinct error: True
+PASS bad signature rejected distinctly: True
+PASS valid retry after failed lookup: 1
+Summary: 17 passed, 0 failed

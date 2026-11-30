@@ -1,0 +1,7 @@
+PASS first query route: ['root', 'targets', 'X', 'shared']
+FAIL cached second query uses actual route: ['root', 'targets', 'X', 'shared']
+FAIL reported parent authorizes queried path: False
+PASS fresh second query route: ['root', 'targets', 'Y', 'shared']
+FAIL cold and warm proof route match: ['root', 'targets', 'X', 'shared']
+PASS no target download: 0
+Summary: 3 passed, 3 failed

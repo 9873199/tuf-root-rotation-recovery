@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "name": "first query route",
+      "actual": [
+        "root",
+        "targets",
+        "X",
+        "shared"
+      ],
+      "expected": [
+        "root",
+        "targets",
+        "X",
+        "shared"
+      ],
+      "passed": true
+    },
+    {
+      "name": "cached second query uses actual route",
+      "actual": [
+        "root",
+        "targets",
+        "X",
+        "shared"
+      ],
+      "expected": [
+        "root",
+        "targets",
+        "Y",
+        "shared"
+      ],
+      "passed": false
+    },
+    {
+      "name": "reported parent authorizes queried path",
+      "actual": false,
+      "expected": true,
+      "passed": false
+    },
+    {
+      "name": "fresh second query route",
+      "actual": [
+        "root",
+        "targets",
+        "Y",
+        "shared"
+      ],
+      "expected": [
+        "root",
+        "targets",
+        "Y",
+        "shared"
+      ],
+      "passed": true
+    },
+    {
+      "name": "cold and warm proof route match",
+      "actual": [
+        "root",
+        "targets",
+        "X",
+        "shared"
+      ],
+      "expected": [
+        "root",
+        "targets",
+        "Y",
+        "shared"
+      ],
+      "passed": false
+    },
+    {
+      "name": "no target download",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "failed": 3
+}

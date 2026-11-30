@@ -1,0 +1,12 @@
+......                                        [100%]
+============================== warnings summary ===============================
+tests\test_updater_delegation_graphs.py:26
+  D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12844\replay-source\tests\test_updater_delegation_graphs.py:26: PytestCollectionWarning: cannot collect test class 'TestDelegation' because it has a __init__ constructor (from: tests/test_updater_delegation_graphs.py)
+    @dataclass
+
+tests\test_updater_delegation_graphs.py:37
+  D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12844\replay-source\tests\test_updater_delegation_graphs.py:37: PytestCollectionWarning: cannot collect test class 'TestTarget' because it has a __init__ constructor (from: tests/test_updater_delegation_graphs.py)
+    @dataclass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 2 warnings, 27 subtests passed in 0.88s

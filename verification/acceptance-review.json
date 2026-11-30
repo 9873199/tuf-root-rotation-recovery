@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex (AI-assisted)",
+  "score": 3,
+  "defects": [
+    {
+      "file": "tuf/ngclient/updater.py",
+      "functions": [
+        "_load_targets",
+        "_build_query_proof"
+      ],
+      "trigger": "targets->X restricted to foo/* and targets->Y restricted to bar/* both delegate shared. Warm cache by querying foo/item, then query bar/item.",
+      "actual": "Second proof remains root,targets,X,shared, though X cannot authorize bar/item. Fresh Updater correctly returns root,targets,Y,shared.",
+      "cause": "Cached role stores first delegator globally rather than provenance for the current successful search.",
+      "process_gap": "Added diamond test uses all-path delegates and a single query; cache-hit test retains a single parent. Their combination does not test cross-path cached queries."
+    }
+  ],
+  "positive_evidence": "17 independent basic checks; 12 model-added tests independently passed; selected regression 6 passed with 27 subtests and 2 collection warnings.",
+  "fixture_revision": "Initial route fixture used * for slash-containing target paths, which TUF does not match; r2 uses explicit foo/* and bar/* in both shared edges. Initial None result was a fixture error, not a defect.",
+  "scope": "RepositorySimulator signed metadata, no network and zero actual target downloads."
+}
