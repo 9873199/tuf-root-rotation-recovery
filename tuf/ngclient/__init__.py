@@ -11,12 +11,22 @@ from tuf.api.metadata import TargetFile
 from tuf.ngclient._internal.requests_fetcher import RequestsFetcher
 from tuf.ngclient.config import UpdaterConfig
 from tuf.ngclient.fetcher import FetcherInterface
+from tuf.ngclient.proof import (
+    QueryProof,
+    QueryStatus,
+    RoleProof,
+    TargetQueryResult,
+)
 from tuf.ngclient.updater import Updater
 
 __all__ = [  # noqa: PLE0604
     FetcherInterface.__name__,
     RequestsFetcher.__name__,
     TargetFile.__name__,
+    QueryProof.__name__,
+    QueryStatus.__name__,
+    RoleProof.__name__,
+    TargetQueryResult.__name__,
     Updater.__name__,
     UpdaterConfig.__name__,
 ]

@@ -42,7 +42,8 @@ import logging
 import os
 import shutil
 import tempfile
-from typing import Optional, Set, cast
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Set, Tuple, cast
 from urllib import parse
 
 from tuf.api import exceptions
@@ -50,8 +51,23 @@ from tuf.api.metadata import Root, Snapshot, TargetFile, Targets, Timestamp
 from tuf.ngclient._internal import requests_fetcher, trusted_metadata_set
 from tuf.ngclient.config import EnvelopeType, UpdaterConfig
 from tuf.ngclient.fetcher import FetcherInterface
+from tuf.ngclient.proof import (
+    QueryStatus,
+    TargetQueryResult,
+    build_query_proof,
+)
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class _WalkResult:
+    """Internal result of the pre-order depth-first delegation walk."""
+
+    target: Optional[TargetFile]
+    chain: Tuple[Tuple[str, str], ...]
+    budget_exhausted: bool
+    remaining_roles: int
 
 
 class Updater:
@@ -115,6 +131,14 @@ class Updater:
         self._trusted_set = trusted_metadata_set.TrustedMetadataSet(
             data, self.config.envelope_type
         )
+
+        # Exact original metadata bytes (as loaded from disk or downloaded)
+        # keyed by role name. This is evidence for query proofs: the trusted
+        # set keeps only the verified payload objects and discards the
+        # signature envelopes, so the original bytes must be retained here
+        # to hash them and to re-verify a chain edge against its own
+        # delegator (including cached roles reached via another parent).
+        self._role_raw_metadata: Dict[str, bytes] = {}
 
     def refresh(self) -> None:
         """Refresh top-level metadata.
@@ -182,6 +206,89 @@ class Updater:
         if Targets.type not in self._trusted_set:
             self.refresh()
         return self._preorder_depth_first_walk(target_path)
+
+    def get_targetinfo_with_proof(self, target_path: str) -> TargetQueryResult:
+        """Return target information together with an immutable query proof.
+
+        This is the proof-aware counterpart of :meth:`get_targetinfo`: it
+        runs the exact same TUF pre-order depth-first delegation search
+        (same ordering, path and hash-prefix matching, terminating
+        delegations and ``max_delegations`` budget) and, on a successful
+        hit, builds a :class:`~tuf.ngclient.proof.QueryProof` describing the
+        actual adopted role chain.
+
+        Unlike :meth:`get_targetinfo`, search failures are returned as a
+        :class:`~tuf.ngclient.proof.TargetQueryResult` with a distinguishing
+        ``status`` instead of being raised:
+
+        * ``QueryStatus.FOUND``: ``result.target`` is an independent copy
+          of the :class:`~tuf.api.metadata.TargetFile` and ``result.proof``
+          is the immutable authorization proof.
+        * ``QueryStatus.NOT_FOUND``: the search completed under all TUF
+          rules and no applicable role provides the target.
+        * ``QueryStatus.BUDGET_EXHAUSTED``: the ``max_delegations`` budget
+          stopped the search while roles remained unvisited; this is an
+          incomplete search and must not be reported as absence.
+        * ``QueryStatus.METADATA_FETCH_FAILED``: metadata could not be read
+          or downloaded (``DownloadError``/``OSError``).
+        * ``QueryStatus.INVALID_SIGNATURE``: metadata failed signature
+          threshold verification.
+        * ``QueryStatus.METADATA_INVALID``: another metadata validation
+          failed (version, expiry, hash or parsing).
+
+        Unsuccessful results never carry a proof. The returned target is a
+        deep copy, so mutating it or the proof cannot affect later queries
+        on this ``Updater``.
+
+        Args:
+            target_path: path-relative-URL string identifying the target.
+
+        Returns:
+            A ``TargetQueryResult`` describing the query outcome.
+        """
+        try:
+            if Targets.type not in self._trusted_set:
+                self.refresh()
+            walk_result = self._depth_first_walk(target_path)
+            return self._build_proven_result(target_path, walk_result)
+        except (
+            exceptions.RepositoryError,
+            exceptions.DownloadError,
+            OSError,
+        ) as e:
+            logger.warning("Proven query for %s failed: %s", target_path, e)
+            return _proven_query_error_result(e)
+
+    def _build_proven_result(
+        self, target_path: str, walk_result: _WalkResult
+    ) -> TargetQueryResult:
+        """Build the result for a completed walk (hit, miss or budget stop)."""
+        if walk_result.target is None:
+            if walk_result.budget_exhausted:
+                logger.debug(
+                    "Proven query for %s exhausted delegation budget with "
+                    "%d roles left",
+                    target_path,
+                    walk_result.remaining_roles,
+                )
+                return TargetQueryResult.failure(
+                    QueryStatus.BUDGET_EXHAUSTED,
+                    f"Search for '{target_path}' stopped at the "
+                    f"max_delegations limit ({self.config.max_delegations}) "
+                    f"with {walk_result.remaining_roles} role(s) unvisited",
+                    remaining_roles=walk_result.remaining_roles,
+                )
+            return TargetQueryResult.not_found()
+
+        proof = build_query_proof(
+            target_path=target_path,
+            target=walk_result.target,
+            chain=walk_result.chain,
+            raw_metadata_by_role=self._role_raw_metadata,
+            trusted_metadata=self._trusted_set,
+            envelope_type=self.config.envelope_type,
+        )
+        return TargetQueryResult.found(walk_result.target, proof)
 
     def find_cached_target(
         self,
@@ -392,6 +499,7 @@ class Updater:
             delegated_targets = self._trusted_set.update_delegated_targets(
                 data, role, parent_role
             )
+            self._role_raw_metadata[role] = data
             logger.debug("Local %s is valid: not downloading new one", role)
             return delegated_targets
         except (OSError, exceptions.RepositoryError) as e:
@@ -414,6 +522,7 @@ class Updater:
             delegated_targets = self._trusted_set.update_delegated_targets(
                 data, role, parent_role
             )
+            self._role_raw_metadata[role] = data
             self._persist_metadata(role, data)
 
             return delegated_targets
@@ -421,15 +530,32 @@ class Updater:
     def _preorder_depth_first_walk(
         self, target_filepath: str
     ) -> Optional[TargetFile]:
-        """
+        """Interrogate the delegation tree and return the matching target.
+
         Interrogates the tree of target delegations in order of appearance
         (which implicitly order trustworthiness), and returns the matching
-        target found in the most trusted role.
+        target found in the most trusted role, or ``None``.
+        """
+        return self._depth_first_walk(target_filepath).target
+
+    def _depth_first_walk(self, target_filepath: str) -> _WalkResult:
+        """Run the TUF pre-order depth-first delegation search.
+
+        The search order, path/hash-prefix matching, terminating delegation
+        handling, cycle prevention and ``max_delegations`` budget are exactly
+        the rules used by :meth:`get_targetinfo`. In addition to the found
+        target, the result carries the adopted ``(role, delegator)`` chain
+        and a flag indicating whether the budget stopped the search while
+        roles were still waiting.
         """
 
-        # List of delegations to be interrogated. A (role, parent role) pair
-        # is needed to load and verify the delegated targets metadata.
-        delegations_to_visit = [(Targets.type, Root.type)]
+        # Stack frames are (role name, parent role, adopted chain of
+        # (role, parent) edges above this frame). The chain is carried with
+        # the frame so that a role reachable through several parents keeps
+        # the path that actually selected it.
+        delegations_to_visit: List[
+            Tuple[str, str, Tuple[Tuple[str, str], ...]]
+        ] = [(Targets.type, Root.type, ())]
         visited_role_names: Set[str] = set()
 
         # Preorder depth-first traversal of the graph of target delegations.
@@ -438,7 +564,7 @@ class Updater:
             and len(delegations_to_visit) > 0
         ):
             # Pop the role name from the top of the stack.
-            role_name, parent_role = delegations_to_visit.pop(-1)
+            role_name, parent_role, parent_chain = delegations_to_visit.pop(-1)
 
             # Skip any visited current role to prevent cycles.
             if role_name in visited_role_names:
@@ -450,10 +576,16 @@ class Updater:
             targets = self._load_targets(role_name, parent_role)
 
             target = targets.targets.get(target_filepath)
+            current_chain = (*parent_chain, (role_name, parent_role))
 
             if target is not None:
                 logger.debug("Found target in current role %s", role_name)
-                return target
+                return _WalkResult(
+                    target=target,
+                    chain=current_chain,
+                    budget_exhausted=False,
+                    remaining_roles=len(delegations_to_visit),
+                )
 
             # After preorder check, add current role to set of visited roles.
             visited_role_names.add(role_name)
@@ -467,7 +599,9 @@ class Updater:
                     terminating,
                 ) in targets.delegations.get_roles_for_target(target_filepath):
                     logger.debug("Adding child role %s", child_name)
-                    child_roles_to_visit.append((child_name, role_name))
+                    child_roles_to_visit.append(
+                        (child_name, role_name, current_chain)
+                    )
                     if terminating:
                         logger.debug("Not backtracking to other roles")
                         delegations_to_visit = []
@@ -478,17 +612,46 @@ class Updater:
                 child_roles_to_visit.reverse()
                 delegations_to_visit.extend(child_roles_to_visit)
 
-        if len(delegations_to_visit) > 0:
+        budget_exhausted = len(delegations_to_visit) > 0
+        if budget_exhausted:
             logger.debug(
                 "%d roles left to visit, but allowed at most %d delegations",
                 len(delegations_to_visit),
                 self.config.max_delegations,
             )
 
-        # If this point is reached then target is not found, return None
-        return None
+        # If this point is reached then target is not found. A non-empty
+        # stack means the delegation budget (not the search itself) stopped
+        # the traversal: the absence of the target is then unproven.
+        return _WalkResult(
+            target=None,
+            chain=(),
+            budget_exhausted=budget_exhausted,
+            remaining_roles=len(delegations_to_visit),
+        )
 
 
 def _ensure_trailing_slash(url: str) -> str:
     """Return url guaranteed to end in a slash."""
     return url if url.endswith("/") else f"{url}/"
+
+
+def _proven_query_error_result(error: Exception) -> TargetQueryResult:
+    """Classify a query-time failure into a distinct proof result status."""
+    if isinstance(error, exceptions.UnsignedMetadataError):
+        return TargetQueryResult.failure(
+            QueryStatus.INVALID_SIGNATURE,
+            str(error),
+            error_type=type(error).__name__,
+        )
+    if isinstance(error, (exceptions.DownloadError, OSError)):
+        return TargetQueryResult.failure(
+            QueryStatus.METADATA_FETCH_FAILED,
+            f"{type(error).__name__}: {error}",
+            error_type=type(error).__name__,
+        )
+    return TargetQueryResult.failure(
+        QueryStatus.METADATA_INVALID,
+        str(error),
+        error_type=type(error).__name__,
+    )
