@@ -1,0 +1,26 @@
+..................................................................................... [ 41%]
+.................................................................................. [ 82%]
+....................................                                     [100%]
+============================== warnings summary ===============================
+test_repository.py:41
+  D:\hc\userFeedback\cache\midnight30-20261203-r1\verification\12844\initial-review-r1\source\tests\test_repository.py:41: PytestCollectionWarning: cannot collect test class 'TestingRepository' because it has a __init__ constructor (from: tests/test_repository.py)
+    class TestingRepository(Repository):
+
+test_updater_delegation_graphs.py:26
+  D:\hc\userFeedback\cache\midnight30-20261203-r1\verification\12844\initial-review-r1\source\tests\test_updater_delegation_graphs.py:26: PytestCollectionWarning: cannot collect test class 'TestDelegation' because it has a __init__ constructor (from: tests/test_updater_delegation_graphs.py)
+    @dataclass
+
+test_updater_delegation_graphs.py:37
+  D:\hc\userFeedback\cache\midnight30-20261203-r1\verification\12844\initial-review-r1\source\tests\test_updater_delegation_graphs.py:37: PytestCollectionWarning: cannot collect test class 'TestTarget' because it has a __init__ constructor (from: tests/test_updater_delegation_graphs.py)
+    @dataclass
+
+test_updater_fetch_target.py:22
+  D:\hc\userFeedback\cache\midnight30-20261203-r1\verification\12844\initial-review-r1\source\tests\test_updater_fetch_target.py:22: PytestCollectionWarning: cannot collect test class 'TestTarget' because it has a __init__ constructor (from: tests/test_updater_fetch_target.py)
+    @dataclass
+
+tests/test_fetcher_ng.py::TestFetcher::test_download_file_length_mismatch
+  C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\case.py:725: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method TestFetcher.test_download_file_length_mismatch of <tests.test_fetcher_ng.TestFetcher testMethod=test_download_file_length_mismatch>> returned 'generator')
+    return self.run(*args, **kwds)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+203 passed, 5 warnings, 193 subtests passed in 8.37s

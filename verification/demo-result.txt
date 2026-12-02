@@ -1,0 +1,10 @@
+Verified target: asset.bin
+Authorized route: targets -> release
+Role targets version 1 verified keys 1
+Original metadata SHA-256: 526bb937ead996d184f9e1ac8c341cbc307a3d57418fb3f24194c7af34b159b4
+Role release version 1 verified keys 1
+Original metadata SHA-256: e638cf86a9a12a261a68aa38043342fc1f199a99c8fccffa716a1e301d142879
+Cached proof: same route and original-byte digest
+Caller mutation: cannot alter later queries
+Untrusted signature: invalid_signature ; proof = None
+No target payload downloaded. All checks passed.
